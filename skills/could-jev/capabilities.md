@@ -1,12 +1,12 @@
 # Jev factsheet
 
-Checked 2026-10-24.
+Checked 2026-12-01.
 
 **Sources:**
-- docs.typesafe.ai: models, api (including openapi.json), primitives (including the Box page), images, confidence, state, patterns, cookbooks, SDK changelogs, and the jaggedness page for jev-1.13 (last reviewed 2026-10-02). As of 2026-10-24 there is still no 1.14 jaggedness page and no product changelog.
+- docs.typesafe.ai: models, api (including openapi.json), primitives (including the Box page), images, confidence, state, patterns, cookbooks, SDK changelogs, and the jaggedness page for jev-1.13 (last reviewed 2026-10-02). As of 2026-12-01 there is still no 1.14 jaggedness page (the URL 404s). A "Model changelog" page now exists but lists only Jev 1.14 (2026-10-14).
 - TypeSafe's official agent skill (`typesafe-ai/skills`, v0.6.2, 2026-10-23), which has newer design guidance than the docs.
 - TypeSafe's 1.14 announcement (typesafe.ai/blog/jev-1-14), the only official source for the `jev-latest` move and the deprecation timeline.
-- The SDK packages themselves (Python 0.7.5, JS 0.7.0, `@ai-sdk/typesafe-ai` 3.0.26, `ai` 7.0.152).
+- The SDK packages themselves (Python 0.7.6, JS 0.7.0, `@ai-sdk/typesafe-ai` 3.0.45).
 - The `typesafe-ai` GitHub org.
 - The OpenRouter Jev guide.
 - The Vercel AI Gateway docs and model listings, and the DigitalOcean Gradient models page.
@@ -186,6 +186,8 @@ Field reports, not on TypeSafe's list:
   - **Score drift:** 10% of leads changed level between identical runs.
   - **Weak spots reported:** look-alike entities (70% vs. 97% for gpt-4o), ops remediation (4 of 18 incidents vs. 13 for Opus), and a two-line regex beating Jev's best single phishing signal (91.8% vs. 89.4%).
   - **Images:** two images side by side got left and right mixed up; hate imagery scored F1 0.27 to 0.44 for every model.
+- **Accuracy vs. frontier LLMs, reported since 10-24** (all jev-1.13.0, self-reported, small or single-prompt setups): Banking77 intent classification 81.0% vs. 84.4% for Claude Opus 5 (OpenRouter write-up); transaction tagging 89.6% vs. 97.35% for Opus 5.5, 41.7 s vs. 500 s and $0.044 vs. $2.58, with Jev confidently wrong on 1.6% (a LinkedIn post, sample unspecified). In a model-swap study of 24 ACL papers, zero-shot Jev replaced the paper's trained predictor on only 12 of 46 test sets, failing mostly where an annotation convention wasn't stated in the label (arXiv 2611.20191).
+- **Sequential decisions:** as the action-picker in text games Jev completed 35% of unseen ALFWorld tasks vs. 54.5% for Qwen3.8-27B and kept repeating actions that had no effect (arXiv 2609.37647).
 - **Benchmark gap:** on TypeSafe's own WorkflowEvals, Jev scored about 68% vs. about 74% for a frontier LLM, at a tiny fraction of the cost and latency.
 
 ## Fit signals
