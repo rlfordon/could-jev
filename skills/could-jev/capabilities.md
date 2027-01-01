@@ -1,18 +1,18 @@
 # Jev factsheet
 
-Checked 2026-12-01.
+Checked 2027-01-01.
 
 **Sources:**
-- docs.typesafe.ai: models, api (including openapi.json), primitives (including the Box page), images, confidence, state, patterns, cookbooks, SDK changelogs, and the jaggedness page for jev-1.13 (last reviewed 2026-10-02). As of 2026-12-01 there is still no 1.14 jaggedness page (the URL 404s). A "Model changelog" page now exists but lists only Jev 1.14 (2026-10-14).
+- docs.typesafe.ai: models, api (including openapi.json), primitives (including the Box page), images, confidence, state, patterns, cookbooks, SDK changelogs, and the jaggedness page for jev-1.13 (last reviewed 2026-10-02). As of 2027-01-01 there is still no per-version jaggedness page: `/model-jaggedness` lists the same nine items and names no version, and the old `/jaggedness` URL 404s. The Model changelog now lists Jev 1.16 (2026-12-16) and 1.14 (2026-10-14).
 - TypeSafe's official agent skill (`typesafe-ai/skills`, v0.6.2, 2026-10-23), which has newer design guidance than the docs.
-- TypeSafe's 1.14 announcement (typesafe.ai/blog/jev-1-14), the only official source for the `jev-latest` move and the deprecation timeline.
+- TypeSafe's 1.14 announcement (typesafe.ai/blog/jev-1-14), the only official source for the `jev-latest` move, and the 1.16 announcement (typesafe.ai/blog/jev-1-16), the only official source for the LTSafe terms, the deprecation notices to come, and the regional-endpoint plan.
 - The SDK packages themselves (Python 0.7.6, JS 0.7.0, `@ai-sdk/typesafe-ai` 3.0.45).
 - The `typesafe-ai` GitHub org.
 - The OpenRouter Jev guide.
 - The Vercel AI Gateway docs and model listings, and the DigitalOcean Gradient models page.
 - Community repos: aaddrick/building-with-typesafe-jev and JyothiKumar03/just-jev-it.
 
-Community numbers are self-reported. Most cookbook numbers were measured on **jev-1.12**, not 1.13; only the self-consistency cookbooks ran on 1.13. Almost nothing here has been re-measured on **1.14**, which is now the default (`jev-latest`). If something here looks stale, say so and re-check docs.typesafe.ai.
+Community numbers are self-reported. Most cookbook numbers were measured on **jev-1.12**, not 1.13; only the self-consistency cookbooks ran on 1.13. Almost nothing here has been re-measured on **1.14** (the `jev-latest` default), and nearly nothing on **1.16** (released 2026-12-16; see Version). If something here looks stale, say so and re-check docs.typesafe.ai.
 
 ## What it is
 
@@ -46,7 +46,7 @@ In text, it can only "point" at things your code enumerates as options: spans, l
 
 **Budget:** 64k tokens per request direct, of which 32k is for the state plus the longest question. There is no limit on the number of questions. OpenRouter lists 262k for every Jev model and runs long requests in long-context mode (see Access).
 
-**Price:** $0.042 per million input tokens; output is free. Rule of thumb: a whole question tree over 72 long documents costs under a cent.
+**Price:** $0.042 per million input tokens; output is free. Jev 1.16 was half price ($0.021) through 2026-12-31 and is at the standard rate from 2027-01-01. The US-only endpoint (below) costs 1.1x. Rule of thumb: a whole question tree over 72 long documents costs under a cent.
 
 **"Danger zone" (experimental, opt-in per request by header, as of 2026-10-14).** The docs label these "Dreamer-ready" and say the format, answers and limits can change between releases. The blog says there's "still way too much jaggedness" to vouch for them in production. TypeSafe publishes no accuracy numbers for them, only "internal best guesses", and says "all models (Jev included) perform worse on multimodality over pure text"; breaking a question into its simplest parts "helps a lot". Treat every number as unmeasured until you test on your own data.
 - **Images** (`TypeSafe-Danger-Zone-Images: true` on every request with an image; jev-1.13.0 and 1.14.0):
@@ -66,12 +66,14 @@ In text, it can only "point" at things your code enumerates as options: spans, l
 - The API can also return `529 Overloaded`, so retry with backoff.
 
 **Version:**
-- **`jev-latest` now points to `jev-1.14.0`** ("the most recent stable, official release", the SDK default). It still pointed to 1.13.0 on 10-15. TypeSafe gave no date and no notice; one benchmark saw it resolving to 1.14 on 10-19 while others still saw 1.13 around 10-20, and the docs showed it by 10-23. `jev-preview` points to the same model ("There is no preview build available right now"). No newer version exists. 1.14.0 was released 2026-10-14.
-- Deprecation (blog only): TypeSafe "intend[s] to give 60 days warning" before 1.13.0 is deprecated, and 30 days for 1.14.0. A formal deprecation policy hasn't been published yet.
+- **Jev 1.16.0 (released 2026-12-16)** is the first "LTSafe" (long-term support) model: TypeSafe promises at least 12 months' notice before retiring it and a guaranteed lifespan of 24 months (through at least 2028-12-16). It takes text and images and supports Choice, Score, Noul and Box, with the same limits as 1.14. `jev-preview` now points to it; `jev-latest` still points to 1.14.0 (as of 2027-01-01). 1.15 was never released. TypeSafe's changelog says 1.16 checks numbers, tracks state in long lists and resists injected instructions better, and is better on images. TypeSafe gave no numbers for those, so treat them as claims until you test. TypeSafe itself warns that answers and probabilities shift and that thresholds tuned on 1.13 or 1.14 need re-testing on your own data. Independent numbers so far are thin: Vals AI's ClaimBench 99.80% (rank 4 of 42, 0.18 s) and Artificial Analysis's Decision Index 73 (rank 13 of 38, 83 ms per task). Both are aggregate scores, not comparisons with 1.14.
+- **`jev-latest` points to `jev-1.14.0`** ("the most recent stable, official release", the SDK default). It still pointed to 1.13.0 on 10-15. TypeSafe gave no date and no notice; one benchmark saw it resolving to 1.14 on 10-19 while others still saw 1.13 around 10-20, and the docs showed it by 10-23. `jev-preview` points to the same model ("There is no preview build available right now"). No newer version exists. 1.14.0 was released 2026-10-14.
+- Deprecation: the 1.14 blog said TypeSafe "intend[s] to give 60 days warning" before 1.13.0 is deprecated, and 30 days for 1.14.0. The 1.16 post says deprecation notices for 1.13 and 1.14 are expected within about a month, barring surprises. None had been published as of 2027-01-01. Only LTSafe models (1.16 and later) carry the 12-month notice commitment.
 - Log `response.model`, and pin the version once thresholds are tuned. **Anyone who tuned thresholds on 1.13 through `jev-latest` is already on 1.14:** pin `jev-1.13.0` to restore the old behavior, and re-fit on 1.14 before moving on.
 
 **Access:**
-- **TypeSafe direct:** `POST https://api.typesafe.ai/v1/systemone`.
+- **TypeSafe direct:** `POST https://api.typesafe.ai/v1/systemone`. Regional endpoints: the default host routes each request by your location and load, with no regional guarantee. `api.us.typesafe.ai` processes only in the US, for 1.1x the model rate (set `TYPESAFE_BASE_URL` or the base URL). The 1.16 blog post says the default host will move to EU and APAC processing in mid-January 2027, not before 01-16, with at least 30 days' notice to switch; the docs page doesn't mention this, so if data residency matters, use the US endpoint. The post also adds HIPAA compliance, BAAs and SSO on enterprise plans, and up to 100 workspaces per organization, each with its own rate and spend limits.
+- **Exa Decisions:** Exa's Search API can attach up to 100 Noul, Choice or Score questions to a search and return typed answers with probabilities, powered by Jev, at no extra charge (per Exa's launch coverage, December 2026). It's a way to judge search results without running your own Jev call.
 - **OpenRouter:**
   - Models `typesafe/jev-1.13`, `typesafe/jev-1.14` (since 2026-10-14) and `~typesafe/jev-latest` (now 1.14.0). All list 262k context and text and image input at the same price.
   - OpenRouter's guide says requests with more than about 32,000 bytes of text, *and every request with an image*, run in TypeSafe's long-context mode on its route. TypeSafe calls that mode slower and less accurate, so prefer TypeSafe direct for short image requests. **Field report:** OpenRouter's System One endpoint (the one the TypeSafe SDK uses) refused multipart uploads and silently dropped base64 images: the answer came back, but Jev never saw the image (324 input tokens with it, 327 without). Images reached Jev only through the Decisions API (yolo-jev, 10-17). Check token counts.
